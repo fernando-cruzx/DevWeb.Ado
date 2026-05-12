@@ -2,11 +2,10 @@ package br.com.carstore.controller;
 
 import br.com.carstore.dto.CarDTO;
 import br.com.carstore.dto.CarResponseBody;
+import br.com.carstore.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import br.com.carstore.service.CarService;
 
 import java.util.List;
 

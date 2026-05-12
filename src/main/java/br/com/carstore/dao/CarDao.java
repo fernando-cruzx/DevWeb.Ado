@@ -22,61 +22,39 @@ public class CarDao {
 
         @Override
         public CarDTO mapRow(ResultSet rs, int rowNum) throws SQLException {
-
             CarDTO dto = new CarDTO();
             dto.setId(rs.getString("id"));
             dto.setName(rs.getString("name"));
             dto.setColor(rs.getString("color"));
-            dto.setBrand( rs.getString("brand") );
-
+            dto.setBrand(rs.getString("brand"));
             return dto;
-
         }
 
     };
 
-    // SELECT * FROM car -> List<CarDTO>
     public List<CarDTO> findAll() {
-
         String sql = "SELECT * FROM car";
-
         return jdbc.query(sql, rowMapper);
-
     }
 
-    // INSERT INTO car (name, color)
     public void save(CarDTO carDTO) {
-
         String sql = "INSERT INTO car (name, color, brand) VALUES (?, ?, ?)";
-
         jdbc.update(sql, carDTO.getName(), carDTO.getColor(), carDTO.getBrand());
-
     }
 
-    // DELETE FROM car WHERE id = ?
     public void deleteById(String id) {
-
         String sql = "DELETE FROM car WHERE id = ?";
-
         jdbc.update(sql, Long.valueOf(id));
-
     }
 
-    // UPDATE car SET name = ?, color = ? WHERE id = ?
     public void update(String id, CarDTO carDTO) {
-
         String sql = "UPDATE car SET name = ?, color = ?, brand = ? WHERE id = ?";
-
         jdbc.update(sql, carDTO.getName(), carDTO.getColor(), carDTO.getBrand(), Long.valueOf(id));
-
     }
 
     public CarDTO findById(String id) {
-
-        String sql = "SELECT * FROM CAR WHERE id = ?";
-
+        String sql = "SELECT * FROM car WHERE id = ?";
         return jdbc.queryForObject(sql, rowMapper, Long.valueOf(id));
-
     }
 
 }

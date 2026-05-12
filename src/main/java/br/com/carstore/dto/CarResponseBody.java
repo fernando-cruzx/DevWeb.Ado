@@ -10,12 +10,7 @@ public class CarResponseBody {
         this.cars = allCars;
     }
 
-    public List<CarDTO> getCars() {
-        return cars;
-    }
-
-    public void setCars(List<CarDTO> cars) {
-        this.cars = cars;
-    }
+    public List<CarDTO> getCars() { return cars; }
+    public void setCars(List<CarDTO> cars) { this.cars = cars; }
 
 }
